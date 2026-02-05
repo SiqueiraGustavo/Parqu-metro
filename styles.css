@@ -1,0 +1,84 @@
+
+/* Configurações de cores e fontes */
+:root {
+    --asfalto: #2c3e50;
+    --amarelo-alerta: #f1c40f;
+    --cinza-claro: #ecf0f1;
+    --branco: #ffffff;
+}
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--cinza-claro);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+/* Container do Calculador */
+.container {
+    background-color: var(--branco);
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    width: 100%;
+    max-width: 380px;
+    border-top: 8px solid var(--amarelo-alerta);
+}
+
+h1 {
+    color: var(--asfalto);
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #7f8c8d;
+    margin-bottom: 0.5rem;
+    text-align: left;
+}
+
+/* Input e Botão */
+input[type="number"] {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+    box-sizing: border-box;
+    outline-color: var(--asfalto);
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    background-color: var(--asfalto);
+    color: var(--branco);
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+button:hover {
+    background-color: #34495e;
+    transform: translateY(-2px);
+}
+
+/* Área do Resultado */
+#resultado {
+    margin-top: 1.5rem;
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: var(--asfalto);
+    min-height: 1.5rem;
+}
