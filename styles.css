@@ -1,15 +1,14 @@
-
-/* Configurações de cores e fontes */
 :root {
-    --asfalto: #2c3e50;
-    --amarelo-alerta: #f1c40f;
-    --cinza-claro: #ecf0f1;
-    --branco: #ffffff;
+    --primary: #2c3e50;
+    --accent: #f1c40f;
+    --success: #2ecc71;
+    --error: #e74c3c;
+    --bg: #f4f7f6;
 }
 
 body {
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    background-color: var(--cinza-claro);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -17,68 +16,88 @@ body {
     margin: 0;
 }
 
-/* Container do Calculador */
 .container {
-    background-color: var(--branco);
-    padding: 2rem;
-    border-radius: 15px;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-    text-align: center;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
     width: 100%;
-    max-width: 380px;
-    border-top: 8px solid var(--amarelo-alerta);
+    max-width: 400px;
+    border-top: 6px solid var(--accent);
 }
 
 h1 {
-    color: var(--asfalto);
-    font-size: 1.5rem;
-    margin-bottom: 1.5rem;
+    color: var(--primary);
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+    text-align: center;
 }
 
 label {
     display: block;
+    margin-top: 15px;
+    margin-bottom: 5px;
     font-size: 0.9rem;
+    color: #666;
     font-weight: 600;
-    color: #7f8c8d;
-    margin-bottom: 0.5rem;
-    text-align: left;
 }
 
-/* Input e Botão */
-input[type="number"] {
+input {
     width: 100%;
     padding: 12px;
     border: 2px solid #ddd;
     border-radius: 8px;
     font-size: 1rem;
-    margin-bottom: 1.5rem;
-    box-sizing: border-box;
-    outline-color: var(--asfalto);
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+/* Efeito quando o campo está focado */
+input:focus {
+    border-color: var(--primary);
+}
+
+/* Estilo para campos desabilitados (quando já calculou o tempo) */
+input:disabled {
+    background-color: #f9f9f9;
+    color: #aaa;
+    border-color: #eee;
+    cursor: not-allowed;
+}
+
+/* Estilo específico para o campo de pagamento quando ativo */
+#pagar:not(:disabled) {
+    border-color: var(--accent);
+    background-color: #fffef0;
 }
 
 button {
     width: 100%;
+    margin-top: 25px;
     padding: 15px;
-    background-color: var(--asfalto);
-    color: var(--branco);
+    background-color: var(--primary);
+    color: white;
     border: none;
     border-radius: 8px;
-    font-weight: bold;
     font-size: 1rem;
+    font-weight: bold;
     cursor: pointer;
-    transition: transform 0.2s, background-color 0.2s;
+    transition: background 0.3s, transform 0.1s;
 }
 
 button:hover {
     background-color: #34495e;
-    transform: translateY(-2px);
 }
 
-/* Área do Resultado */
+button:active {
+    transform: scale(0.98);
+}
+
 #resultado {
-    margin-top: 1.5rem;
-    font-size: 1.25rem;
-    font-weight: bold;
-    color: var(--asfalto);
-    min-height: 1.5rem;
+    margin-top: 20px;
+    padding: 10px;
+    border-radius: 6px;
+    font-weight: 500;
+    text-align: center;
+    min-height: 24px;
 }
