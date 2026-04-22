@@ -16,6 +16,10 @@ class Parquimetro {
     formatar(valor) {
         return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
     }
+    exibir(texto, cor) {
+    this.displayResultado.innerHTML = texto;
+    this.displayResultado.style.color = cor; }
+
     executarAcao() {
         if (this.estado === 0) {
             this.faseCalculo();
@@ -56,13 +60,10 @@ class Parquimetro {
             this.finalizar();
         }
     }
-
-    finalizar() {
-        this.botao.innerHTML = "Calcular Novo";
-        this.botao.onclick = () => location.reload(); 
-        this.displayResultado.innerHTML = texto;
-        this.displayResultado.style.color = cor;
-    }
+finalizar() {
+    this.botao.innerHTML = "Calcular Novo";
+    this.botao.onclick = () => location.reload(); 
+}
 }
 const meuParquimetro = new Parquimetro(0.10);
 
